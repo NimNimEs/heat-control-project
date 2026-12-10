@@ -15,10 +15,27 @@ Tested with Python 3.13. From the project folder, run:
 python -m pip install -r requirements.txt
 python heat_optimize_demo.py
 ```
+## Two-material extension
+
+Run `python two_material_control_demo.py` to compare prescribed heater
+schedules with a schedule optimized by L-BFGS-B using a discrete adjoint.
+
+This simplified benchmark uses a two-material rod with fixed end
+temperatures, unit volumetric heat capacity, and a spatially uniform
+heater whose strength varies over time. The objective combines
+final-temperature tracking and a squared-heater penalty.
+
+For the included setup, optimization reduced the combined objective
+by 58.34% relative to second-half heating. Both objective terms
+decreased. The squared-heater penalty is not a measure of energy use.
+
+Run `python -m unittest discover -v` to verify the steady solution,
+transient accuracy, heater timing, adjoint gradient, and optimization
+benchmark. This extension is not a full reproduction of the thesis.
 
    ## Run the tests
 ```bash
-   python -m unittest -v test_heat_optimize_demo
+   python python -m unittest discover -v
    
 ```
 
