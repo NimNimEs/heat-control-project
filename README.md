@@ -15,6 +15,17 @@ Tested with Python 3.13. From the project folder, run:
 python -m pip install -r requirements.txt
 python heat_optimize_demo.py
 ```
+
+   ## Run the tests
+```bash
+   python -m unittest -v test_heat_optimize_demo
+   
+```
+
+   The tests compare the simulated final temperature against the exact solution
+   and check the adjoint gradient against central finite differences at three
+   time steps. They run without opening any plots.
+
    ![Final temperature compared with the target](figures/final_temperature.png)
 
    ![Optimized heater schedule compared with the second-half baseline](figures/heater_schedule.png)
