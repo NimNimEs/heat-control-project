@@ -75,6 +75,49 @@ def optimize_schedule():
         options={"gtol": 1e-10, "ftol": 1e-14, "maxiter": 500},
     )
 
+def save_comparison_figure(second_half, optimized):
+    """Save the heater schedules and final temperature profiles."""
+    import matplotlib.pyplot as plt
+
+    time_edges = dt * np.arange(steps + 1)
+    fig, (ax_schedule, ax_temperature) = plt.subplots(
+        1, 2, figsize=(10, 4), layout="constrained"
+    )
+
+    for label, schedule, color in (
+        ("Second-half heating", second_half, "tab:orange"),
+        ("Optimized", optimized, "tab:blue"),
+    ):
+        ax_schedule.stairs(
+            schedule, time_edges, baseline=None, label=label, color=color
+        )
+
+        final = rod.simulate_transient(
+            initial, conductivity, dx, rod.t_left, rod.t_right,
+            dt=dt, steps=steps, heater_schedule=schedule,
+        )
+        ax_temperature.plot(centers, final, "o-", label=label, color=color)
+
+    ax_temperature.plot(centers, target, "k--", label="Target")
+    ax_temperature.axvline(
+        rod.interface, color="0.5", linestyle=":", label="Material interface"
+    )
+
+    ax_schedule.set(xlabel="Time", ylabel="Heater strength", title="Heater schedules")
+    ax_schedule.set_xticks(np.linspace(time_edges[0], time_edges[-1], 5))
+    ax_temperature.set(
+        xlabel="Position", ylabel="Temperature", title="Final temperature profiles"
+    )
+
+    for ax in (ax_schedule, ax_temperature):
+        ax.legend()
+        ax.grid(alpha=0.25)
+
+    filename = "two_material_control_comparison.png"
+    fig.savefig(filename, dpi=200)
+    plt.close(fig)
+    print(f"Saved {filename}")
+
 
 if __name__ == "__main__":
     second_half = np.zeros(steps)
@@ -123,7 +166,9 @@ if __name__ == "__main__":
         ("Optimized", result.x),
     ):
         tracking, penalty = objective_terms(schedule)
-        print(f"{name}: tracking = {tracking:.6e}, heater penalty = {penalty:.6e}")
+    print(f"{name}: tracking = {tracking:.6e}, heater penalty = {penalty:.6e}")
+    
+    save_comparison_figure(second_half, result.x)
 
 
 

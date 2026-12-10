@@ -46,3 +46,13 @@ benchmark. This extension is not a full reproduction of the thesis.
    ![Final temperature compared with the target](figures/final_temperature.png)
 
    ![Optimized heater schedule compared with the second-half baseline](figures/heater_schedule.png)
+
+   ![Heater schedules and final temperature profiles for the two-material rod](two_material_control_comparison.png)
+
+The optimized schedule reduced the combined objective by 58.34% relative to
+second-half heating. Both the final-temperature tracking error (as measured
+by the tracking cost) and the squared-heater penalty decreased. The penalty
+is not a direct measure of energy use.
+
+Regenerate this figure with `python two_material_control_demo.py`.
+
